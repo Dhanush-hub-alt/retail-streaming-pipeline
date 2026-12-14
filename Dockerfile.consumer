@@ -1,0 +1,11 @@
+FROM docker.io/library/python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements-consumer.txt .
+
+RUN pip install --no-cache-dir -r requirements-consumer.txt
+
+COPY retail_pipeline /app/retail_pipeline
+
+ENTRYPOINT ["python", "-m", "retail_pipeline.consumer"]

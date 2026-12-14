@@ -1,0 +1,19 @@
+FROM docker.io/apache/airflow:3.4.0-python3.11
+
+USER airflow
+
+COPY requirements-airflow.txt /tmp/requirements-airflow.txt
+
+RUN pip install --no-cache-dir \
+    "apache-airflow==3.4.0" \
+    -r /tmp/requirements-airflow.txt
+
+RUN pip check
+
+COPY --chown=airflow:0 retail_pipeline /opt/retail/retail_pipeline
+
+COPY --chown=airflow:0 sql /opt/retail/sql
+
+COPY --chown=airflow:0 dags /opt/retail/dags
+
+ENV PYTHONPATH=/opt/retail
